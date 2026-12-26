@@ -5,6 +5,10 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 description = "Free-probability numerics, Monte-Carlo cross-validation and control experiments: the computational core of the freecps workbench, with zero dependencies"
+readme = "README.md"
+keywords = ["free-probability", "mathematics", "numerics", "monte-carlo", "control-theory"]
+categories = ["science", "mathematics", "simulation"]
+documentation = "https://docs.rs/freecps-core"
 
 [lib]
 name = "freecps_core"

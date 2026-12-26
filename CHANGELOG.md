@@ -4,6 +4,24 @@ All notable changes to the freecps-rs workbench. Dates are ISO 8601.
 Versioning: MAJOR.MINOR.PATCH, kept in lockstep-major with the Python
 edition (this crate reproduces that edition's numbers).
 
+## [1.0.1] — 2026-12-26
+
+Packaging and metadata release. **No numerical change**: every anchor,
+every figure and every gate output is identical to 1.0.0.
+
+### Added
+- Per-crate READMEs (`core/README.md`, `cli/README.md`) and
+  `readme = "README.md"` in both manifests, so the crates.io pages now
+  render documentation instead of the bare `readme = false` normalisation.
+- `keywords`, `categories` and `documentation` metadata on both crates
+  (`science`, `mathematics`, `simulation` for the core;
+  `command-line-utilities`, `science`, `mathematics` for the CLI).
+- Tags `freecps-core-v1.0.1` and `freecps-cli-v1.0.1` alongside `v1.0.1`.
+
+### Changed
+- `freecps-cli` now requires `freecps-core` `1.0.1` (was `1.0.0`).
+- Workspace version 1.0.1.
+
 ## [1.0.0] — 2026-12-26
 
 First stable release of the Rust edition: the computational core of

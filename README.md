@@ -7,7 +7,7 @@ with **zero dependencies**.*
 
 ![The decentralization gap: Delta(w) with its 1/w floor and the w*Delta -> 1 limit](figures/gap_curve.svg)
 
-Current version: **v1.0.0** · Rust stable (edition 2024) · zero
+Current version: **v1.0.1** · Rust stable (edition 2024) · zero
 dependencies · MIT
 
 ## What this is
