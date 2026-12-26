@@ -1,0 +1,12 @@
+[package]
+name = "freecps-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Free-probability numerics, Monte-Carlo cross-validation and control experiments: the computational core of the freecps workbench, with zero dependencies"
+
+[lib]
+name = "freecps_core"
+
+[dependencies]
