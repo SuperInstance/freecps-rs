@@ -61,8 +61,8 @@ impl CMatrix {
     pub fn from_diag(d: &[f64]) -> CMatrix {
         let n = d.len();
         let mut m = CMatrix::zeros(n);
-        for i in 0..n {
-            m.data[i * n + i] = Complex::new(d[i], 0.0);
+        for (i, &di) in d.iter().enumerate() {
+            m.data[i * n + i] = Complex::new(di, 0.0);
         }
         m
     }
@@ -115,8 +115,8 @@ impl CMatrix {
         assert_eq!(n, d.len(), "mul_diag: dimension mismatch");
         let mut out = CMatrix::zeros(n);
         for i in 0..n {
-            for j in 0..n {
-                out.data[i * n + j] = self.data[i * n + j] * d[j];
+            for (j, &dj) in d.iter().enumerate() {
+                out.data[i * n + j] = self.data[i * n + j] * dj;
             }
         }
         out
@@ -127,12 +127,12 @@ impl CMatrix {
         let n = self.n;
         assert_eq!(n, v.len(), "matvec: dimension mismatch");
         let mut out = vec![Complex::ZERO; n];
-        for i in 0..n {
+        for (i, o) in out.iter_mut().enumerate() {
             let mut s = Complex::ZERO;
-            for j in 0..n {
-                s += self.data[i * n + j] * v[j];
+            for (j, &vj) in v.iter().enumerate() {
+                s += self.data[i * n + j] * vj;
             }
-            out[i] = s;
+            *o = s;
         }
         out
     }
@@ -176,8 +176,8 @@ impl CMatrix {
             let row = &x[k * m_cols..k * m_cols + m_cols];
             for i in 0..m_cols {
                 let xi = row[i].conj();
-                for j in 0..m_cols {
-                    w.data[i * m_cols + j] += xi * row[j];
+                for (j, &rj) in row.iter().enumerate() {
+                    w.data[i * m_cols + j] += xi * rj;
                 }
             }
         }
@@ -224,8 +224,8 @@ impl Mul<&CMatrix> for &CMatrix {
             for k in 0..n {
                 let a = self.data[i * n + k];
                 let orow = &mut out.data[i * n..i * n + n];
-                for j in 0..n {
-                    orow[j] += a * rhs.data[k * n + j];
+                for (j, orow_j) in orow.iter_mut().enumerate() {
+                    *orow_j += a * rhs.data[k * n + j];
                 }
             }
         }
@@ -289,8 +289,8 @@ pub fn qr_mgs(a: &CMatrix) -> Qr {
     let mut r = CMatrix::zeros(n);
     for j in 0..n {
         // Current column of a (row-major source).
-        for k in 0..n {
-            v[k] = a.data[k * n + j];
+        for (k, vk) in v.iter_mut().enumerate() {
+            *vk = a.data[k * n + j];
         }
         // Orthogonalize against q_0..q_{j-1}, twice (MGS2): the second
         // pass adds only O(eps) corrections to r but restores full
