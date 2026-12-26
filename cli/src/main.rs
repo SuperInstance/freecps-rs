@@ -86,7 +86,8 @@ pub fn fmt_py(v: f64) -> String {
     out
 }
 
-/// Python f"{v:.prec e}" (%.<prec>e): 2-digit exponent with sign.
+/// Python `f"{v:.{prec}e}"` scientific format: mantissa with `prec`
+/// fraction digits, 2-digit exponent with sign.
 pub fn fmt_e(v: f64, prec: usize) -> String {
     if v == 0.0 {
         let mut m = String::from("0");
@@ -395,14 +396,14 @@ fn parse(cmd: &str, argv: &[String], defs: &[Def]) -> Result<Args, ParseErr> {
 // ======================================================================
 
 fn usage_line(cmd: &str, defs: &[Def]) -> String {
-    let mut parts: Vec<String> = vec!["[-h]".into()];
+    let mut parts: Vec<String> = vec!["[-h] ".into()];
     for d in defs {
         let up = d.name.trim_start_matches('-').to_uppercase();
         match d.kind {
-            Kind::Choice(c) => parts.push(format!("[--{} {{{}}}] ", d.name, c.join(","))),
-            Kind::FloatList => parts.push(format!("[--{} [{} ...]] ", d.name, up)),
-            Kind::StrList => parts.push(format!("[--{} {} [{} ...]] ", d.name, up, up)),
-            _ => parts.push(format!("[--{} {}] ", d.name, up)),
+            Kind::Choice(c) => parts.push(format!("[{} {{{}}}] ", d.name, c.join(","))),
+            Kind::FloatList => parts.push(format!("[{} [{} ...]] ", d.name, up)),
+            Kind::StrList => parts.push(format!("[{} {} [{} ...]] ", d.name, up, up)),
+            _ => parts.push(format!("[{} {}] ", d.name, up)),
         }
     }
     let first = format!("usage: freecps {cmd} ");
@@ -427,18 +428,17 @@ fn help_text(cmd: &str, defs: &[Def]) -> String {
     for d in defs {
         let up = d.name.trim_start_matches('-').to_uppercase();
         let meta = match d.kind {
-            Kind::Choice(c) => format!("--{} {{{}}}", d.name, c.join(",")),
-            Kind::FloatList => format!("--{} [{} ...]", d.name, up),
-            Kind::StrList => format!("--{} {} [{} ...]", d.name, up, up),
-            _ => format!("--{} {}", d.name, up),
+            Kind::Choice(c) => format!("{} {{{}}}", d.name, c.join(",")),
+            Kind::FloatList => format!("{} [{} ...]", d.name, up),
+            Kind::StrList => format!("{} {} [{} ...]", d.name, up, up),
+            _ => format!("{} {}", d.name, up),
         };
         let helpstr = match (cmd, d.name) {
             ("cascade", "--stages") => "kind:param pairs",
             _ => "",
         };
         if helpstr.is_empty() {
-            let pad = " ".repeat((27usize).saturating_sub(2 + meta.len()));
-            let _ = writeln!(s, "  {meta}{pad}");
+            let _ = writeln!(s, "  {meta}");
         } else if meta.len() + 4 >= 24 {
             let _ = writeln!(s, "  {meta}");
             let _ = writeln!(s, "                        {helpstr}");
@@ -1338,7 +1338,9 @@ fn cmd_check(_a: &Args) -> CmdResult {
         t.abs() < 1e-12,
         format!("tau(xsxs) = {} (free Wick: exactly 0)", fmt_py(t)),
     );
-    let r = fp::mp_cumulants_default(0.5, 30);
+    // mean-1 MP(0.5): r_n = lam^(n-1) (Python cli.py's r[n] = lam ** (n - 1);
+    // mp_cumulants_default(lam, D) is the r_n = lam convention, mean lam)
+    let r = fp::mp_cumulants(1.0, 30, 0.5);
     let m = fp::moments_from_cumulants(&r, 30);
     let s = fp::s_from_moments(&m, 28).map_err(|e| e.to_string())?;
     let e3 = (s[0] - 1.0).abs() + (s[1] + 0.5).abs();

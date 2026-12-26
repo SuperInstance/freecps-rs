@@ -892,7 +892,7 @@ mod tests {
             assert_rel(r.w_delta, w_delta, "gap w_delta");
             assert!(r.bound_ok, "Delta >= 1/w bound must hold at w={w}");
         }
-        // INEARIANT (E7, proved): Delta(w) >= 1/w on the grid.
+        // INVARIANT (E7, proved): Delta(w) >= 1/w on the grid.
         let fine = [0.15, 0.3, 0.7, 1.5, 3.0, 6.0];
         for r in gap_table(Some(&fine), 24).unwrap() {
             assert!(r.delta >= r.floor - 1e-9, "gap bound violated at w={}", r.w);

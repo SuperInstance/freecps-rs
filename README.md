@@ -40,7 +40,8 @@ and matplotlib provide in the Python edition is hand-rolled here:
 
 The research-state engine (claims registry, open-problem catalog,
 iteration reports, charter linter) stays in the Python edition; the
-`iterate`, `lint` and `report` commands answer with a pointer there.
+`iterate`, `lint`, `claims` and `catalog` commands answer with a
+pointer there.
 This edition is the computational core: everything that must be
 reproducible, auditable and dependency-free.
 
@@ -92,7 +93,7 @@ assert!((phi_star - 2.0).abs() < 1e-15);
 
 // word-basis verification of the observation-channel theorem
 let out = fpp::verify_observation_theorem_default(
-    &[0.0, 0.5],                // semicircle cumulants (order-indexed)
+    &[0.0, 0.0, 0.5],           // semicircle cumulants, order-indexed (r[2] = v)
     2.0 * 0.5_f64.sqrt(),       // halfwidth
     0.6,                        // noise w
     6,                          // max word degree
@@ -139,8 +140,9 @@ Honest boundaries — known limits, stated rather than smoothed away:
 
 - **Parity with the Python edition is byte-level where deterministic.**
   17 of 22 CLI comparisons produce byte-identical output. The
-  differences: `theoremb` (3 of 14 lines differ at ~1e-12 relative —
-  Gram–Schmidt tail conditioning, below the 1e-12 test tolerance),
+  differences: `theoremb` (3 of 14 lines differ — Gram–Schmidt tail
+  conditioning at ~1e-12 relative, except the tail-mass `dropped`
+  value at 7e-9 relative, all far below the 1e-8 threshold),
   Monte-Carlo sample values (statistical: a different PRNG stream, so
   both editions satisfy the same error bounds rather than produce the
   same draws), and figure paths (.svg vs .png).

@@ -677,7 +677,7 @@ fn round_to_decimals(v: f64, dec: i32) -> f64 {
 }
 
 /// `10^e` via repeated exact multiplication/division only (no `powf`),
-/// so the whole renderer stays on total IEEE-751 operations.
+/// so the whole renderer stays on total IEEE-754 operations.
 fn pow10(e: i32) -> f64 {
     let mut r = 1.0;
     if e >= 0 {

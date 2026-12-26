@@ -61,13 +61,14 @@ with **zero external dependencies**.
 - 17 of 22 CLI comparisons byte-identical, including all rounded-table
   commands (gap, corridor, consensus, ksensors, cascade, selftest)
   and full-precision `phi` output.
-- `theoremb`: 3 of 14 lines differ at ~1e-12 relative (Gram–Schmidt
-  tail ulp drift; below the 1e-12 golden tolerance).
+- `theoremb`: 3 of 14 lines differ — Gram–Schmidt tail ulp drift at
+  ~1e-12 relative, except the tail-mass `dropped` value at 7e-9
+  relative (all far below the 1e-8 CLI threshold).
 - Monte-Carlo: different PRNG stream (xoshiro256++ vs PCG64), so
   parity is statistical — both editions satisfy the same error bounds
   for the same (N, trials).
 - Figures are SVG (no matplotlib); one printed limit value differs by
-  6.6e-13.
+  1.7e-13 and one edge value by 1 ulp (2.2e-16).
 
 ### Scope
 - The research-state engine (claims registry, catalog, iteration
