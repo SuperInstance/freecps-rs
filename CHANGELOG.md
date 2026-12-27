@@ -4,6 +4,28 @@ All notable changes to the freecps-rs workbench. Dates are ISO 8601.
 Versioning: MAJOR.MINOR.PATCH, kept in lockstep-major with the Python
 edition (this crate reproduces that edition's numbers).
 
+## [1.0.3] — 2026-12-26
+
+Documentation patch. **No numerical change** to the library — the source is
+identical to 1.0.2.
+
+### Fixed
+- The per-crate READMEs shipped by 1.0.2 still pinned the *previous*
+  version (`freecps-core = "1.0.1"`, `cargo install freecps-cli --version
+  1.0.1`), so the crates.io pages for 1.0.2 advertised an older release.
+  Both now advertise the current one.
+- `core/README.md` gained a "Tests" section describing the 16-test
+  mathematical invariant suite that ships inside the crate, and a
+  "Documentation" section with absolute links to the research dossier, the
+  GPU experiment design and its measured feasibility record. (Relative
+  links would not resolve on the crates.io page.)
+- `cli/README.md` gained a "See also" section pointing at the same
+  material.
+
+### Changed
+- Workspace version 1.0.3.
+- `freecps-cli` now requires `freecps-core` `1.0.3` (was `1.0.2`).
+
 ## [1.0.2] — 2026-12-26
 
 Research release: the mathematical invariant suite, the free-probability
