@@ -9,7 +9,7 @@ registry and links no BLAS.
 
 ```toml
 [dependencies]
-freecps-core = "1.0.4"
+freecps-core = "1.0.5"
 ```
 
 ## What is inside
@@ -67,3 +67,14 @@ assertion: every test can fail.
 
 MIT. See the [repository](https://github.com/SuperInstance/freecps-rs) for the
 full documentation, the flagship figures and the changelog.
+
+## Limitations
+
+One-variable free probability and the named control experiments only;
+series are truncated at the order you request, so results carry the
+usual truncation error and the anchors in the test suite are the
+accuracy evidence. Monte-Carlo arms are finite-N cross-checks, not
+proofs. The ksensors budget (S1) is a labelled conjecture.
+
+Smallest runnable use: `cargo run --example basic -p freecps-core`.
+Companion crate: [freecps-cli](https://crates.io/crates/freecps-cli).

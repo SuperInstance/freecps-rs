@@ -5,7 +5,7 @@ workbench: a single `freecps` binary with **no external dependencies** — no
 clap, no numpy, no BLAS, no plotting library.
 
 ```bash
-cargo install freecps-cli --version 1.0.4
+cargo install freecps-cli --version 1.0.5
 freecps --help
 ```
 
@@ -50,3 +50,14 @@ feasibility record, and the changelog.
 ## Licence
 
 MIT. See the [repository](https://github.com/SuperInstance/freecps-rs).
+
+## Limitations
+
+A computational-edition CLI over `freecps-core`: no plotting library
+(SVG is rendered directly), no BLAS, and Monte-Carlo commands are
+finite-N cross-checks whose cost grows with ensemble size. Series
+truncation and the S1 conjecture caveat from the core crate apply.
+
+Smallest runnable use: `cargo run --example basic -p freecps-cli`, or
+`freecps selftest` after `cargo install freecps-cli`.
+Companion crate: [freecps-core](https://crates.io/crates/freecps-core).

@@ -4,11 +4,11 @@ version = 4
 
 [[package]]
 name = "freecps-cli"
-version = "1.0.4"
+version = "1.0.5"
 dependencies = [
  "freecps-core",
 ]
 
 [[package]]
 name = "freecps-core"
-version = "1.0.4"
+version = "1.0.5"
