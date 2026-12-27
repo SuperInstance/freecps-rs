@@ -25,6 +25,7 @@ identical to 1.0.2.
 ### Changed
 - Workspace version 1.0.3.
 - `freecps-cli` now requires `freecps-core` `1.0.3` (was `1.0.2`).
+- Tags `freecps-core-v1.0.3` and `freecps-cli-v1.0.3` alongside `v1.0.3`.
 
 ## [1.0.2] — 2026-12-26
 
@@ -64,6 +65,7 @@ to the library** — every anchor, figure and gate output is identical to
 ### Changed
 - Workspace version 1.0.2.
 - `freecps-cli` now requires `freecps-core` `1.0.2` (was `1.0.1`).
+- Tags `freecps-core-v1.0.2` and `freecps-cli-v1.0.2` alongside `v1.0.2`.
 
 ### Known issues (surfaced by the invariant suite, not fixed in this release)
 These are recorded rather than hidden; each is documented in the doc
