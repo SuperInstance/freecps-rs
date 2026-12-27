@@ -43,6 +43,7 @@
 //! there is statistical: both editions satisfy the same error bounds
 //! for the same (N, trials).
 
+#![forbid(unsafe_code)]
 pub mod complex;
 pub mod control;
 pub mod freepair;
