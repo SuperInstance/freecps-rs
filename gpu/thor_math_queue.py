@@ -201,7 +201,9 @@ def exp_sheaf(round_no):
         def run():
             a_ = torch.rand(batch, n, n, device=DEV, dtype=torch.float64, generator=g)
             a_ = (a_ + a_.transpose(-1, -2)) / 2
-            a_ = a_ * (torch.rand(batch, n, n, device=DEV, generator=g) < 8 / n)
+            mask = torch.rand(batch, n, n, device=DEV, generator=g) < 8 / n
+            mask = mask | mask.transpose(-1, -2)  # symmetric sparsity (round-1 bug: asymmetric mask broke Laplacian PSD)
+            a_ = a_ * mask
             a_ = a_ - torch.diag_embed(torch.diagonal(a_, dim1=-2, dim2=-1))
             lap = torch.diag_embed(a_.sum(-1)) - a_
             ev = torch.linalg.eigvalsh(lap)

@@ -71,14 +71,24 @@ Mean moments `[3.5e-5, 1.200134, 3.3e-5, 1.880200, -3e-6, 3.440278]`
 vs theory `[0, 1.2, 0, 1.88, 0, 3.44]`: **max relative error
 1.11e-4**, against the I2 pass bar of 3e-3 — passes by 27×.
 
-## I3 / I4 — scaling sweeps
+## I3 / I4 measured (round 1, same evening)
 
-Run continuously by the same queue (I3: SE vs T ∈ {16, 64, 256, 1024},
-R = 32 seeds at N = 256 and R = 16 at N = 512; I4: bias vs
-N ∈ {128, 256, 512, 1024} at large T). Results are appended to the
-JSONL receipts as each cell completes and will be folded into this
-document in a follow-up commit; the queue loops rounds indefinitely,
-so later rounds tighten every cell.
+**I3 — SE scales as T^-1/2: PASS at both N.** Log-log slopes of
+SE(T), T in {16, 64, 256, 1024} (R=32 seeds) at N=256:
+k=1..6 slopes [-0.545, -0.512, -0.518, -0.534, -0.495, -0.547];
+at N=512 (T in {16, 64, 256}, R=16):
+[-0.564, -0.477, -0.544, -0.473, -0.509, -0.476].
+All k=2..6 inside the design's [-0.55, -0.45] band.
+
+**I4 — bias scales as N^-1: NOT demonstrated at these budgets.**
+Bias (mean - theory, a=1, w=0.2) at N=128/256/512/1024 with
+T=2048/1024/512/128 is at the 1e-4 level and sign-flipping across N
+(e.g. m2 bias: +2.4e-4, -9.2e-5, +4.8e-5, -2.1e-5); successive ratios
+are nowhere near the expected 2. The honest reading: any O(1/N) bias
+is below the Monte-Carlo noise floor of these cells, so I4 needs
+either much larger T at each N or a bias estimator that cancels the
+shared noise. The queue keeps re-running the cells; this section will
+be updated when the noise floor drops enough to decide.
 
 ## Reproducing
 
