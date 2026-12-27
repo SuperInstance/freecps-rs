@@ -9,7 +9,7 @@ registry and links no BLAS.
 
 ```toml
 [dependencies]
-freecps-core = "1.0.3"
+freecps-core = "1.0.4"
 ```
 
 ## What is inside

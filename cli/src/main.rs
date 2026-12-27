@@ -14,7 +14,7 @@ use freecps_core::freeprob as fp;
 use freecps_core::plot::{Color, Plot, PlotConfig, Series};
 use freecps_core::simulate as sim;
 
-const VERSION: &str = env!("CARGO_PKG_VERSION");
+use freecps_cli::VERSION;
 
 // ======================================================================
 // Python-compatible number formatting

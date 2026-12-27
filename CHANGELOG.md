@@ -7,7 +7,7 @@ edition (this crate reproduces that edition's numbers).
 ## [Unreleased]
 
 Documentation and experiment only — **the published crates are unchanged**
-(`freecps-core` and `freecps-cli` stay at 1.0.3; the material below lives
+(`freecps-core` and `freecps-cli` stay at 1.0.4; the material below lives
 in the repository, not in the crate packages).
 
 ### Added
@@ -56,6 +56,22 @@ in the repository, not in the crate packages).
   unwritten and unmeasured; the instance is generated on the CPU in this
   experiment, so the CUDA arm's timing covers the trace-of-powers only.
   That remains the largest untested risk in the design.
+
+## [1.0.4] — 2026-12-26
+
+Documentation patch. **No numerical change** to the library.
+
+### Fixed
+- The docs.rs build of `freecps-cli` 1.0.3 failed with "no library
+  targets found": docs.rs runs `cargo rustdoc --lib` and the crate
+  was bin-only. `freecps-cli` now has a library target documenting
+  the CLI, exposing `VERSION` (used by the binary) and re-exporting
+  `freecps-core` as `core`.
+
+### Changed
+- Workspace version 1.0.4.
+- `freecps-cli` now requires `freecps-core` `1.0.4` (was `1.0.3`).
+- Tags `freecps-core-v1.0.4` and `freecps-cli-v1.0.4` alongside `v1.0.4`.
 
 ## [1.0.3] — 2026-12-26
 

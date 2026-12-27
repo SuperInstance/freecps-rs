@@ -5,7 +5,7 @@ workbench: a single `freecps` binary with **no external dependencies** — no
 clap, no numpy, no BLAS, no plotting library.
 
 ```bash
-cargo install freecps-cli --version 1.0.3
+cargo install freecps-cli --version 1.0.4
 freecps --help
 ```
 

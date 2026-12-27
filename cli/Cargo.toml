@@ -11,7 +11,7 @@ categories = ["command-line-utilities", "science", "mathematics"]
 documentation = "https://docs.rs/freecps-cli"
 
 [dependencies]
-freecps-core = { version = "1.0.3", path = "../core" }
+freecps-core = { version = "1.0.4", path = "../core" }
 
 [[bin]]
 name = "freecps"
