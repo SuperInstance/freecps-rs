@@ -4,6 +4,59 @@ All notable changes to the freecps-rs workbench. Dates are ISO 8601.
 Versioning: MAJOR.MINOR.PATCH, kept in lockstep-major with the Python
 edition (this crate reproduces that edition's numbers).
 
+## [1.0.2] — 2026-12-26
+
+Research release: the mathematical invariant suite, the free-probability
+dossier, and the measured GPU feasibility record. **No numerical change
+to the library** — every anchor, figure and gate output is identical to
+1.0.1. The new material is tests, documents and CUDA probes.
+
+### Added
+- `core/tests/invariants.rs` — 16 mathematical invariant tests. Each test
+  is named after the claim it checks, states that claim in its doc
+  comment, and asserts it with a tolerance *derived* (rounding analysis
+  or the Monte-Carlo standard error) rather than fitted to a recorded
+  number. The suite contains an **independent** brute-force
+  non-crossing-partition Wick expansion, so the free-Wick test does not
+  merely re-run the library's own recursion. No `#[ignore]`, no
+  `#[should_panic]`, no tautological assertion; every test can fail.
+- `docs/free-probability-dossier.md` — the programme's research dossier:
+  the claims table with registry status labels, the evidence map, the
+  open-problem catalogue, and the recorded dead ends. Linted by the
+  Python edition's own charter linter (`freecps lint`, `freecps check`).
+- `docs/gpu-experiment-design.md` — the design for the GPU
+  finite-N Monte-Carlo experiment, including the three-arm comparison
+  (published Jacobi reference / CPU trace / CUDA trace) that keeps an
+  algorithmic win from being credited to the GPU, and the rejection of
+  the Φ\* Chebyshev–Gram–Schmidt route with evidence.
+- `docs/gpu-probe-results.md` — the **measured** Gate -1 feasibility
+  record from this machine (RTX 4050 Laptop, WSL2): FP64 19.5–20.2
+  GFLOP/s memory-bound, 53.66 GFLOP/s compute-bound, GPU/CPU agreement
+  1.15e-09 on a 64M-element reduction, no cuBLAS/cuSOLVER on the Linux
+  side. It also corrects the design's own throughput estimate (~190
+  GFLOP/s peak and a 58× speedup are not achievable).
+- `gpu/probe/probe.cu`, `gpu/probe/fma.cu` — the two CUDA probes the
+  results document is measured from, with the exact build and run
+  commands.
+
+### Changed
+- Workspace version 1.0.2.
+- `freecps-cli` now requires `freecps-core` `1.0.2` (was `1.0.1`).
+
+### Known issues (surfaced by the invariant suite, not fixed in this release)
+These are recorded rather than hidden; each is documented in the doc
+comment of the test that meets it.
+
+- `freeprob::s_from_moments` fills `ψ` from `m[1..min(d+2, m.len())]`,
+  so passing exactly `d+1` moments truncates `ψ` one order early and
+  corrupts the last `S` coefficient. Callers need `d+2` moments.
+- `freeprob::biane_compose` does not always converge near the real axis
+  inside the support (residual up to 5.6e-5).
+- The crate exposes two Marchenko–Pastur helpers that both read as
+  "MP" and describe different laws: `mp_cumulants_default(lam, d)`
+  (`r_n = lam`) and `mp_cumulants(1.0, d, lam)` (`r_n = lam^{n-1}`).
+- A doc defect at `core/src/freeprob.rs:512`.
+
 ## [1.0.1] — 2026-12-26
 
 Packaging and metadata release. **No numerical change**: every anchor,
