@@ -1,0 +1,13 @@
+[package]
+name = "e10-gpu-harness"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Its own workspace: the harness is an experiment driver, not a published
+# crate, and must not become a member of the freecps-rs workspace (which
+# ships freecps-core and freecps-cli to crates.io).
+[workspace]
+
+[dependencies]
+freecps-core = { path = "../../core" }

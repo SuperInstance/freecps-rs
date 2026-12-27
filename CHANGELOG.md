@@ -4,6 +4,59 @@ All notable changes to the freecps-rs workbench. Dates are ISO 8601.
 Versioning: MAJOR.MINOR.PATCH, kept in lockstep-major with the Python
 edition (this crate reproduces that edition's numbers).
 
+## [Unreleased]
+
+Documentation and experiment only — **the published crates are unchanged**
+(`freecps-core` and `freecps-cli` stay at 1.0.3; the material below lives
+in the repository, not in the crate packages).
+
+### Added
+- `docs/e10-gpu-results.md` — the **measured** E10 GPU experiment: the
+  published Jacobi reference, a two-thread CPU trace-of-powers and a CUDA
+  trace-of-powers, all three on the same matrix. Results at N=512,
+  kmax=6, five trials: **159.5 GFLOP/s effective FP64** on the CUDA arm,
+  **6.55×** against the two-thread CPU running the same algorithm,
+  **105.6×** against the published Jacobi reference, and **6.3e-14**
+  worst-case agreement between the two independent trace
+  implementations.
+- `gpu/probe/e10.cu` — the CUDA arm: a hand-written tiled complex128 GEMM
+  (this host has no cuBLAS and no cuSOLVER), with a device-side trace
+  reduction and CUDA-event timing.
+- `gpu/probe/fma4.cu` — the FMA probe with four independent chains, used
+  to show that the dependent-chain kernel measures latency rather than
+  throughput.
+- `gpu/harness/` — the three-arm driver (its own workspace; it does not
+  touch the published crates). It generates the instance with
+  `freecps-core`'s own RNG and Haar/GUE routines, writes it once, and
+  feeds the identical bytes to all three arms.
+- `gpu/results/e10-three-arm-n512-kmax6.txt` — the raw measurement
+  record the results document quotes.
+
+### Corrected
+- `docs/gpu-probe-results.md` claimed that 53.66 GFLOP/s was this part's
+  compute-bound FP64 ceiling and that the design's ~190 GFLOP/s estimate
+  was "not achievable". **Both claims are withdrawn.** 53.66 GFLOP/s was
+  the rate of a kernel that chains every FMA on the previous one, so it
+  measured dependent-chain latency; a tiled FP64 GEMM on the same GPU
+  reaches 159.5 GFLOP/s on the real workload, and the design's estimate
+  was within reach. The document now carries the correction at the top and
+  annotations on the affected passages.
+- `docs/gpu-experiment-design.md` — the status banner now points at the
+  measurements, records which of its estimates survived, and states that
+  the ≥8× threshold against a two-thread CPU arm is **not demonstrated**
+  (6.55× against an untuned baseline).
+
+### Notes
+- The three-arm design earned its place: the first CUDA GEMM transposed
+  two entries of the shared-memory A-tile load, and the two Rust arms
+  agreeing with each other while the CUDA arm diverged by 51% located the
+  fault in minutes. A GPU-only experiment would have reported those
+  numbers as a result.
+- The GPU-side Haar QR (modified Gram-Schmidt or Householder) is still
+  unwritten and unmeasured; the instance is generated on the CPU in this
+  experiment, so the CUDA arm's timing covers the trace-of-powers only.
+  That remains the largest untested risk in the design.
+
 ## [1.0.3] — 2026-12-26
 
 Documentation patch. **No numerical change** to the library — the source is
