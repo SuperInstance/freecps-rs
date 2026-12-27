@@ -3,17 +3,27 @@
 Design only: no code, no publication. Numbers are **VERIFIED** (read from this
 machine/repo) or **ESTIMATE** (arithmetic model, to be replaced by measurement).
 
-> **Status (2026-12-26): Gate -1 has been probed and this document is partly
-> superseded.** The measured feasibility record is
-> [`gpu-probe-results.md`](gpu-probe-results.md). Two of the throughput
-> estimates below did not survive measurement and are corrected there: the
-> ~190 GFLOP/s FP64 peak estimate (the real sustained figure on this part is
-> 53.7 GFLOP/s compute-bound, ~20 GFLOP/s streaming) and the 58x speedup
-> estimate over the reference arm. The *design* — the mathematical target, the
-> three-arm comparison, and the rejected routes — is unchanged and still
-> governs the build. Where this document and the probe results disagree on a
-> number, the probe results are the measurement and this document is the
-> estimate.
+> **Status (2026-12-26): Gate -1 has been probed AND the experiment has been
+> run.** The measurements are in [`e10-gpu-results.md`](e10-gpu-results.md)
+> (primary) and [`gpu-probe-results.md`](gpu-probe-results.md) (the earlier
+> feasibility record, which carries a correction). Summary of what the
+> measurements did to the numbers in this document:
+>
+> * the **~190 GFLOP/s FP64 peak estimate was right** — the E10 GEMM
+>   measures 159.5 GFLOP/s sustained (194.5 GFLOP/s at best) on this part;
+> * the **58× speedup estimate over the reference arm was never a GPU
+>   number**: the measured figure against the published Jacobi reference is
+>   105.6×, and the GPU's own share of it is **6.55×** against the same
+>   algorithm on two CPU threads;
+> * the f64 arm is **not aborted** (5.3× above the 30 GFLOP/s threshold),
+>   and the parity risk is measured at 6.3e-14 between two independent
+>   implementations of the trace formulation;
+> * the design's ≥8× threshold against a 2-thread CPU arm is **not
+>   demonstrated** — 6.55× against an untuned baseline.
+>
+> The *design* — the mathematical target, the three-arm comparison, and the
+> rejected routes — is unchanged and still governs the build. Where this
+> document and the measurements disagree on a number, the measurements win.
 
 ## 0. Verified environment facts
 
