@@ -1,6 +1,6 @@
 # Free-probability research dossier — the freecps programme
 
-**Edition described:** the Rust edition, `freecps-rs` v1.0.2 (workspace version; crate `freecps-core` 1.0.2, zero dependencies).
+**Edition described:** the Rust edition, `freecps-rs` v1.0.3 (workspace version; crate `freecps-core` 1.0.3, zero dependencies; the source is identical to 1.0.2, which carried the invariant suite and these documents).
 **Date:** 2026-12-26. **Charter obeyed:** Research Charter v1.2 (`research/charter.md` in the Python edition).
 **Research state (source of truth):** the Python edition, `freecps` 1.1.0 — `freecps/research/state/claims.json` (16 claims), `bibliography.json` (6 entries), `catalog.json` (v4), and `research/iterations/iteration_3.md` / `.json`.
 

@@ -5,7 +5,7 @@ workbench: a single `freecps` binary with **no external dependencies** — no
 clap, no numpy, no BLAS, no plotting library.
 
 ```bash
-cargo install freecps-cli --version 1.0.1
+cargo install freecps-cli --version 1.0.3
 freecps --help
 ```
 
@@ -38,6 +38,14 @@ CHECK: PASS
 
 Every command accepts `--help`, and `freecps check` renders the help of all
 eleven commands as one of its gates.
+
+## See also
+
+The library this binary drives, `freecps-core`, ships a 16-test mathematical
+invariant suite in which every test is named after the claim it checks and
+carries a derived tolerance. The [repository](https://github.com/SuperInstance/freecps-rs)
+holds the research dossier, the GPU experiment design with its measured
+feasibility record, and the changelog.
 
 ## Licence
 

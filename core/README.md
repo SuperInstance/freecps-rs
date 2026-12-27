@@ -9,7 +9,7 @@ registry and links no BLAS.
 
 ```toml
 [dependencies]
-freecps-core = "1.0.1"
+freecps-core = "1.0.3"
 ```
 
 ## What is inside
@@ -45,6 +45,23 @@ The library is pinned to machine-exact values, not to rounded ones:
 - E8 cascade mean `= 2.45` exactly
 
 Run `freecps check` (from `freecps-cli`) to see all nine gates pass.
+
+## Tests
+
+The crate ships `tests/invariants.rs` — 16 mathematical invariant tests.
+Each is named after the claim it checks, states that claim in its doc
+comment, and asserts it with a tolerance derived from a rounding analysis
+or the Monte-Carlo standard error rather than fitted to a recorded number.
+One of them recomputes the free-Wick expansion by brute force over
+non-crossing partitions, so it checks the library's recursion instead of
+replaying it. No `#[ignore]`, no `#[should_panic]`, no tautological
+assertion: every test can fail.
+
+## Documentation
+
+- [Research dossier](https://github.com/SuperInstance/freecps-rs/blob/main/docs/free-probability-dossier.md) — the programme's claims table with registry status labels, evidence map and recorded dead ends.
+- [GPU experiment design](https://github.com/SuperInstance/freecps-rs/blob/main/docs/gpu-experiment-design.md) and its [measured feasibility record](https://github.com/SuperInstance/freecps-rs/blob/main/docs/gpu-probe-results.md).
+- [Changelog](https://github.com/SuperInstance/freecps-rs/blob/main/CHANGELOG.md), including the known library issues the invariant suite surfaced.
 
 ## Licence
 
